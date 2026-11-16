@@ -6,14 +6,14 @@
 
 ### Your data. Your models. Your workflows.
 
-**Agentic AI platform** for visual workflows and autonomous agents.<br>
-Import files, automate tasks and keep results local.
+Build visual workflows, run AI agents and track customers in the optional **[CRM](#enable-the-crm)**.<br>
+Host AgentFlux on your own computer or server with Docker.
 
 [![Release](https://img.shields.io/github/v/release/davemessew/AgentFlux?style=for-the-badge&color=3d63ff&labelColor=0b1126)](https://github.com/davemessew/AgentFlux/releases/latest)
 [![Docker](https://img.shields.io/badge/Docker-linux%2Famd64-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/davemessew/AgentFlux/releases/tag/v0.3.0)
 [![License](https://img.shields.io/badge/License-Apache%202.0-2a49d8?style=for-the-badge)](LICENSE)
 
-[**Download the Docker release**](https://github.com/davemessew/AgentFlux/releases/latest) · [Website](https://agentflux.cloud) · [Documentation](docs/installation.md) · [Report an issue](https://github.com/davemessew/AgentFlux/issues)
+[**Download the Docker release**](https://github.com/davemessew/AgentFlux/releases/latest) · [**Get started with CRM**](#enable-the-crm) · [Website](https://agentflux.cloud) · [Documentation](docs/installation.md) · [Report an issue](https://github.com/davemessew/AgentFlux/issues)
 
 <br>
 
@@ -31,16 +31,20 @@ AgentFlux connects documents, data sources and language models in a visual workf
 | :--- | :--- |
 | **Visual workflows** | 17 preconfigured steps, eight templates, branching, undo/redo and JSON import/export. |
 | **AI agents** | Set up recurring tasks, reuse a saved plan and answer missing details in text. |
-| **[CRM](docs/crm.md)** | Track enquiries, contacts, follow-ups, offers and payments on a shared board. Optional source build with passkey sign-in and a German interface. |
+| **[Optional CRM](docs/crm.md)** | Track enquiries, meetings, offers and payments on a shared board. Search contacts, keep notes and plan follow-ups. |
 | **Video to workflow** | Combine screen changes and spoken explanations, then create and run a workflow automatically. |
 | **Knowledge and learnings** | Store documents locally, review observations from runs and reuse instructions as skills. |
 | **Your own models** | Connect Ollama, LM Studio, vLLM and OpenAI-compatible endpoints. |
 | **Files and connections** | Import documents and spreadsheets with named columns; connect folders, HTTP endpoints and approved programs. |
 | **Traceable runs** | Process changed inputs and deliver JSON, CSV and Markdown reports to a local folder. |
 
-### Enable the CRM
+### From first enquiry to payment
 
-From a current source checkout, run `docker compose -f compose.yaml -f compose.crm.yaml up -d --build --wait`. Follow the [first administrator setup](docs/crm.md#register-the-first-administrator), then open **CRM** in the sidebar. The prebuilt 0.3.0 release predates this feature.
+Open **CRM** in the sidebar to see who needs a call, who has booked a meeting and who is waiting for an offer. Drag a card between ten stages as the sale progresses. Your team sees updates across signed-in devices and can review notes and changes in each contact's timeline.
+
+![AgentFlux CRM board with sample enquiries, booked meetings and offers](docs/screenshots/crm.jpg)
+
+The CRM interface is in German. The board works without an AI model or external accounts. You can [connect email, Calendly, Zoom and Bexio](docs/crm.md#optional-connections) as needed. Agents and workflows do not automatically receive customer records.
 
 ### Create a workflow from a video
 
@@ -54,9 +58,23 @@ Generated workflows use existing connections and executable steps. They do not r
 
 ## Get started with Docker in minutes
 
-You need **Docker with Compose**. The release includes the application, built interface, FFmpeg and local speech recognition. You do not need to install Node or pnpm locally.
+You need **Docker with Compose**. Choose the [source build with CRM](#enable-the-crm) or the [prebuilt release without CRM](#use-the-prebuilt-image). Neither option requires a local installation of Node or pnpm.
+
+### Enable the CRM
+
+The optional CRM requires the current source code. It is not included in the prebuilt v0.3.0 release.
+
+~~~sh
+git clone https://github.com/davemessew/AgentFlux.git
+cd AgentFlux
+docker compose -f compose.yaml -f compose.crm.yaml up -d --build --wait
+~~~
+
+[Register the first administrator](docs/crm.md#register-the-first-administrator) and set up a passkey. Then open [AgentFlux → CRM](http://localhost:4310/#crm) and select **Neue Anfrage** to add your first enquiry.
 
 ### Use the prebuilt image
+
+The release includes the application, built interface, FFmpeg and local speech recognition.
 
 Download these two files from [release v0.3.0](https://github.com/davemessew/AgentFlux/releases/tag/v0.3.0) into the same folder:
 
@@ -105,7 +123,7 @@ docker compose up --build -d --wait
 
 ## A look inside
 
-The screenshots show the interface included in v0.3.0, using sample data.
+These screenshots show the workflow and agent tools in v0.3.0 with sample data. The [CRM board above](#from-first-enquiry-to-payment) comes from the source build.
 
 ### Build workflows on the canvas
 
@@ -143,6 +161,8 @@ Adjust the port and model ID for your server. The model server must accept conne
 
 ## Operations and data
 
+For an installation with CRM, replace `docker compose` in the commands below with `docker compose -f compose.yaml -f compose.crm.yaml`. Back up the CRM database and encryption keys together: `crm-db` and `crm-keys`.
+
 ~~~sh
 docker compose ps            # Status and healthcheck
 docker compose logs -f       # View server output
@@ -153,7 +173,7 @@ docker compose up -d --wait  # Start again
 Workflows, documents, credentials and run logs stay in the named <code>agentflux-data</code> volume. Reports are stored in its `outbox` directory by default. The separate `agentflux-models` volume caches speech assets. Replacing the containers does not delete these volumes. Back up the entire volume including <code>.vault-key</code>; <code>docker compose down -v</code> deletes the volume.
 
 > [!IMPORTANT]
-> The supplied configuration binds port 4310 to localhost. AgentFlux has no login and is designed for a single user. Shared or public access requires an access-control layer and suitable network configuration.
+> The supplied configuration binds port 4310 to localhost. Passkey sign-in protects the CRM only. The rest of AgentFlux has no login and is designed for a single user. Set up separate access controls before sharing the host.
 
 Cloud model calls and external HTTP POST steps require approval in Settings and in the workflow. HTTP GET requests can send information in URLs and headers. Optional redaction uses rules and may miss sensitive information. See the [installation guide](docs/installation.md#data-and-limits) and [operations guide](docs/operations.md).
 
@@ -165,13 +185,14 @@ Cloud model calls and external HTTP POST steps require approval in Settings and 
 | [Install the release](docs/docker-release.md) | Download, verify, start and update |
 | [Installation and models](docs/installation.md) | Docker, native installation and model connections |
 | [Workflows and agents](docs/workflows.md) | Editor, steps, templates, learnings and skills |
+| [CRM](docs/crm.md) | Sales board, passkeys, team invitations, optional connections and backups |
 | [Operations and configuration](docs/operations.md) | Environment variables, import folders, backups and programs |
 
 ~~~text
 src/          Web interface and visual editor
 server/       API, agents, execution and SQLite storage
 shared/       Domain types, workflow rules and templates
-services/     Local speech recognition
+services/     Local speech recognition and optional CRM
 tests/        Contract and media checks
 examples/     Sample local program export
 scripts/      Docker release checks
