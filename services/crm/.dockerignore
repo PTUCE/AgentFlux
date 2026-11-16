@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.env*
+**/*.log
+**/*.test.ts
+**/testing
+e2e
+.dev
+data

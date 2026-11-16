@@ -1,0 +1,108 @@
+/* Konten (pages/Accounts.tsx). Nutzt die Farben und Bausteine aus styles.css. */
+
+.acc-banner { margin-bottom: 0; }
+.acc-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.acc-head h2 { font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.acc-count { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--sunken); color: var(--muted); font: 700 12px/22px var(--font-ui); text-align: center; }
+.acc-aside { margin-left: auto; font-size: 12px; color: var(--muted); }
+.chip.acc-super { background: var(--brand-50); color: var(--brand-700); }
+.acc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Die Tabelle wird zu Karten, sobald ihr Platz nicht reicht (Container-Abfrage, nicht Fensterbreite). */
+.acc-wrap { container: acc / inline-size; }
+.acc-table td { vertical-align: middle; }
+.acc-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.acc-who-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.acc-name-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.acc-name, .acc-name-btn { font-weight: 600; color: var(--ink); font-size: 14px; }
+.acc-name-btn { padding: 0; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; border-radius: 4px; }
+.acc-name-btn:hover { color: var(--brand-700); text-decoration: underline; text-underline-offset: 2px; }
+.acc-name-btn:focus-visible { outline: 3px solid var(--brand-100); outline-offset: 2px; }
+.acc-email { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.acc-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.acc-nowrap { white-space: nowrap; }
+.acc-inactive td { color: var(--muted); }
+.acc-inactive .avatar { opacity: 0.55; }
+.acc-actions-cell { text-align: right; }
+.acc-actions { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.acc-select.input {
+  width: auto;
+  height: 30px;
+  padding: 0 28px 0 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  background-position: calc(100% - 15px) 12px, calc(100% - 10px) 12px;
+}
+.acc-select.input:disabled { opacity: 0.55; cursor: default; }
+.acc-empty { display: flex; align-items: center; gap: 10px; padding: 18px; color: var(--muted); }
+.acc-empty .icon { color: var(--faint); }
+
+/* Neues Konto */
+.acc-link { margin-top: 0; }
+.acc-hint { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--muted); }
+.acc-hint .icon { margin-top: 1px; color: var(--warn); }
+.acc-roles { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.acc-roles legend { padding: 0; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+.acc-role {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.acc-role:hover { border-color: #c9bcb4; }
+.acc-role:has(input:checked) { border-color: var(--brand); background: var(--brand-50); }
+.acc-role:has(input:focus-visible) { outline: 3px solid var(--brand-100); outline-offset: 1px; }
+.acc-role input { margin: 3px 0 0; accent-color: var(--brand); flex: none; }
+.acc-role.disabled { cursor: default; opacity: 0.6; }
+.acc-role.disabled:hover { border-color: var(--line-strong); }
+.acc-role-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.acc-role-text strong { color: var(--ink); font-size: 14px; }
+.acc-role-text span { color: var(--muted); font-size: 13px; }
+
+/* Seitenpanel */
+.acc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.acc-list li { padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.acc-list li:first-child { padding-top: 0; }
+.acc-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.acc-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--ink); font-size: 13px; }
+.acc-line strong { overflow-wrap: anywhere; }
+.acc-when { margin-left: auto; color: var(--faint); font-size: 12px; white-space: nowrap; }
+.acc-sub { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.acc-sub span { overflow-wrap: anywhere; }
+
+/* Wenig Platz: jede Zeile wird eine Karte, die Angaben stehen beschriftet nebeneinander und brechen um. */
+@container acc (max-width: 1040px) {
+  .acc-table thead { display: none; }
+  .acc-table, .acc-table tbody { display: block; }
+  .acc-table tr { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .acc-table tbody tr:last-child { border-bottom: 0; }
+  .acc-table td { display: block; min-width: 0; padding: 0; border: 0; text-align: left; }
+  .acc-table tbody tr:hover td { background: transparent; }
+  .acc-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .acc-table td.acc-person, .acc-table td.acc-actions-cell { grid-column: 1 / -1; }
+  .acc-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .acc-aside { margin-left: 0; width: 100%; }
+}
+
+/* Einladungslink per Mail */
+.acc-mail { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.acc-mail .btn { max-width: 100%; }
+
+/* Wartende Geräte */
+.acc-pending { border-color: var(--warn, #c98a00); }
+.acc-pending-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.acc-pending-list li { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
+.acc-pending-list li:first-child { border-top: 0; padding-top: 0; }
+.acc-pending-who { display: flex; align-items: center; gap: 10px; min-width: 200px; flex: 1 1 220px; }
+.acc-pending-who > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.acc-pending-code { display: flex; flex-direction: column; gap: 2px; }
+.acc-pending-code code { font-size: 15px; letter-spacing: 0.06em; font-weight: 700; }
+.acc-pending-actions { display: flex; gap: 8px; margin-left: auto; }

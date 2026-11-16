@@ -1,0 +1,25 @@
+.app-shell > .sidebar { overflow-y: auto; scrollbar-width: thin; }
+@media (max-height: 1080px) {
+  .app-shell > .sidebar .sidebar-note { display: none; }
+}
+.main-shell:has(.crm-workspace:not([hidden])) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100dvh;
+}
+.crm-workspace { min-height: 0; }
+.crm-workspace iframe { display: block; border: 0; width: 100%; height: 100%; }
+.crm-setup { max-width: 710px; margin: 5vh auto; }
+.crm-setup h1, .crm-setup h2 { margin: 20px 0 10px; }
+.crm-setup p { font-size: 14px; color: var(--soft); line-height: 1.7; margin-bottom: 16px; }
+.crm-setup pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  color: white;
+  background: var(--navy);
+  border-radius: 8px;
+  margin: 18px 0;
+  font-size: 13px;
+}

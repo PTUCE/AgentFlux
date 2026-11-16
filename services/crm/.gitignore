@@ -1,0 +1,8 @@
+.dev/
+*.key
+.env.*
+server.json
+*.jsonl
+*.eml
+*.mbox
+*.sql.gz

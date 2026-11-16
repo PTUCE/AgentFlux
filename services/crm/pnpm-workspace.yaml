@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Sicherheit (Architektur 9.11): neue Paketversionen erst nach 3 Tagen uebernehmen,
+# damit frisch manipulierte Pakete nicht sofort einfliessen.
+minimumReleaseAge: 4320

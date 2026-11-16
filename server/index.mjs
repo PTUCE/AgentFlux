@@ -1,4 +1,5 @@
 import express from 'express';
+import { setupCrm } from './crm.mjs';
 import multer from 'multer';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -30,6 +31,7 @@ app.use((req,res,next)=>{
   if(req.headers.origin){let origin;try{origin=new URL(req.headers.origin);}catch{return res.status(403).json({error:'Ungültiger Origin.'});}if(!['localhost','127.0.0.1','[::1]'].includes(origin.hostname)&&!allowed.includes(origin.hostname))return res.status(403).json({error:'Anfragen von fremden Websites sind gesperrt.'});if(origin.host!==req.headers.host&&!(process.env.NODE_ENV!=='production'&&origin.port==='5173'&&['localhost','127.0.0.1','[::1]'].includes(origin.hostname)))return res.status(403).json({error:'Cross-origin requests are not allowed.'});}
   next();
 });
+setupCrm(app);
 app.use(express.json({limit:'2mb'}));
 const object=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const textField=(value,max=120)=>typeof value==='string'&&value.trim().length>0&&value.length<=max;

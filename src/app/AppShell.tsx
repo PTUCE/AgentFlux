@@ -29,6 +29,7 @@ import {
   ConnectorModal,
   ConnectorsPage,
 } from "../features/connections/Connections";
+import { CrmPage } from "../features/crm/CrmPage";
 import { DataPage } from "../features/knowledge/Knowledge";
 import { ModelsPage, ProviderModal } from "../features/models/Models";
 import { Overview } from "../features/overview/Overview";
@@ -343,6 +344,7 @@ export default function App() {
             />
           </Suspense>
         )}
+        <CrmPage active={view === "crm"} />
         {view === "data" && (
           <DataPage
             data={data}

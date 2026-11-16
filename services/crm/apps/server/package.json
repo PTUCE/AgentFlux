@@ -1,0 +1,29 @@
+{
+  "name": "@crm/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-transform-types --no-warnings=ExperimentalWarning --watch src/index.ts",
+    "start": "node --experimental-transform-types --no-warnings=ExperimentalWarning src/index.ts",
+    "cli": "node --experimental-transform-types --no-warnings=ExperimentalWarning src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@crm/crypto": "workspace:*",
+    "@crm/db": "workspace:*",
+    "@crm/parsers": "workspace:*",
+    "@simplewebauthn/server": "14.1.0",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.8",
+    "fractional-indexing": "4.0.0",
+    "imapflow": "2.12.2",
+    "nodemailer": "10.6.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "@types/nodemailer": "8.0.2"
+  }
+}

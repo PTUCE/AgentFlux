@@ -31,11 +31,16 @@ AgentFlux connects documents, data sources and language models in a visual workf
 | :--- | :--- |
 | **Visual workflows** | 17 preconfigured steps, eight templates, branching, undo/redo and JSON import/export. |
 | **AI agents** | Set up recurring tasks, reuse a saved plan and answer missing details in text. |
+| **[CRM](docs/crm.md)** | Track enquiries, contacts, follow-ups, offers and payments on a shared board. Optional source build with passkey sign-in and a German interface. |
 | **Video to workflow** | Combine screen changes and spoken explanations, then create and run a workflow automatically. |
 | **Knowledge and learnings** | Store documents locally, review observations from runs and reuse instructions as skills. |
 | **Your own models** | Connect Ollama, LM Studio, vLLM and OpenAI-compatible endpoints. |
 | **Files and connections** | Import documents and spreadsheets with named columns; connect folders, HTTP endpoints and approved programs. |
 | **Traceable runs** | Process changed inputs and deliver JSON, CSV and Markdown reports to a local folder. |
+
+### Enable the CRM
+
+From a current source checkout, run `docker compose -f compose.yaml -f compose.crm.yaml up -d --build --wait`. Follow the [first administrator setup](docs/crm.md#register-the-first-administrator), then open **CRM** in the sidebar. The prebuilt 0.3.0 release predates this feature.
 
 ### Create a workflow from a video
 

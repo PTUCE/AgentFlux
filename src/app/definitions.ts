@@ -16,6 +16,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Terminal,
+  Users,
   Workflow,
 } from "lucide-react";
 import type { NodeConfig, NodeKind } from "../../shared/domain";
@@ -23,6 +24,7 @@ import type { NodeConfig, NodeKind } from "../../shared/domain";
 export type View =
   | "overview"
   | "studio"
+  | "crm"
   | "data"
   | "connectors"
   | "models"
@@ -36,6 +38,7 @@ export const nav: { id: View; label: string; icon: LucideIcon }[] = [
   { id: "templates", label: "Templates", icon: BookOpen },
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "studio", label: "Workflow editor", icon: Workflow },
+  { id: "crm", label: "CRM", icon: Users },
   { id: "data", label: "Knowledge base", icon: Database },
   { id: "connectors", label: "Connections", icon: Plug },
   { id: "models", label: "Models", icon: BrainCircuit },

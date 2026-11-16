@@ -1,0 +1,49 @@
+# docker compose -f compose.yaml -f compose.crm.yaml up -d --build
+services:
+  agentflux:
+    environment:
+      AGENTFLUX_CRM_URL: http://crm:3000
+      AGENTFLUX_CRM_ORIGIN: "${CRM_ORIGIN:-http://localhost:4310}"
+  crm:
+    build: ./services/crm
+    init: true
+    restart: unless-stopped
+    depends_on:
+      crm-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgres://crm@localhost/crm?host=/var/run/postgresql"
+      ORIGIN: "${CRM_ORIGIN:-http://localhost:4310}"
+      SYNC_LIVE: "${CRM_SYNC_LIVE:-0}"
+      CRM_TEAM_DOMAINS: "${CRM_TEAM_DOMAINS:-}"
+      CRM_FORM_DOMAINS: "${CRM_FORM_DOMAINS:-}"
+    volumes:
+      - crm-socket:/var/run/postgresql:ro
+      - crm-keys:/keys
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  crm-db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    # Only the CRM service has access to the local PostgreSQL socket.
+    network_mode: none
+    command: ["postgres", "-c", "listen_addresses="]
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_DB: crm
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - crm-db:/var/lib/postgresql/data
+      - crm-socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "crm", "-d", "crm"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  crm-db:
+  crm-socket:
+  crm-keys:
